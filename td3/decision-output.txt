@@ -1,0 +1,11 @@
+Use case: revenue figure shown to a customer; error 50.0 USD, abstention 5.0 USD
+
+openai/gpt-oss-20b alone                   18/2/0  call 0.00020443                                 total 5.0002                 at both upper bounds 15.8578
+openai/gpt-oss-120b alone                  20/0/0  call 0.00037800                                 total 0.0004                 at both upper bounds 8.8625
+inclusionai/ling-3.0-flash-sante:free alon 18/2/0  call N/A (known subtotal / 20 = 0.00000000)     total N/A (>= 5.0000)        at both upper bounds 15.8576
+TD 2 quorum 2-of-3                         16/0/4  call N/A (known subtotal / 20 = 0.00143352)     total N/A (>= 1.0014)        at both upper bounds 10.1380
+Day quorum 2-of-3                          19/0/1  call N/A (known subtotal / 20 = 0.00143352)     total N/A (>= 0.2514)        at both upper bounds 9.2386
+TD 2 routing rule (internal dashboard)     16/0/4  call N/A (known subtotal / 20 = 0.00099178)     total N/A (>= 1.0010)        at both upper bounds 10.1376
+Quorum 3-of-5 (optional)                   15/0/5  call N/A (known subtotal / 20 = 0.00163794)     total N/A (>= 1.2516)        at both upper bounds 10.4017
+
+Written: td3/decision-table.csv

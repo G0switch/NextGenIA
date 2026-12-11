@@ -1,0 +1,8 @@
+configuration,correct,wrong,no_answer,call_cost_per_question_usd,error_part_usd,no_answer_part_usd,total_cost_per_question_usd,wrong_wilson95,no_answer_wilson95,total_with_both_wilson_upper_bounds_usd,source_line
+openai/gpt-oss-20b alone,18,2,0,0.00020443,5.0000,0.0000,5.0002,"[0.028, 0.301]","[0.000, 0.161]",15.8578,"td3/configuration-comparison.csv, configuration 'openai/gpt-oss-20b alone'"
+openai/gpt-oss-120b alone,20,0,0,0.00037800,0.0000,0.0000,0.0004,"[0.000, 0.161]","[0.000, 0.161]",8.8625,"td3/configuration-comparison.csv, configuration 'openai/gpt-oss-120b alone'"
+inclusionai/ling-3.0-flash-sante:free alone (day model),18,2,0,N/A (known subtotal / 20 = 0.00000000),5.0000,0.0000,N/A (>= 5.0000),"[0.028, 0.301]","[0.000, 0.161]",15.8576,"td3/configuration-comparison.csv, configuration 'inclusionai/ling-3.0-flash-sante:free alone (day model)'"
+TD 2 quorum 2-of-3,16,0,4,N/A (known subtotal / 20 = 0.00143352),0.0000,1.0000,N/A (>= 1.0014),"[0.000, 0.161]","[0.081, 0.416]",10.1380,"td3/configuration-comparison.csv, configuration 'TD 2 quorum 2-of-3'"
+Day quorum 2-of-3,19,0,1,N/A (known subtotal / 20 = 0.00143352),0.0000,0.2500,N/A (>= 0.2514),"[0.000, 0.161]","[0.009, 0.236]",9.2386,"td3/configuration-comparison.csv, configuration 'Day quorum 2-of-3'"
+TD 2 routing rule (internal dashboard),16,0,4,N/A (known subtotal / 20 = 0.00099178),0.0000,1.0000,N/A (>= 1.0010),"[0.000, 0.161]","[0.081, 0.416]",10.1376,"td3/configuration-comparison.csv, configuration 'TD 2 routing rule (internal dashboard)'"
+Quorum 3-of-5 (optional),15,0,5,N/A (known subtotal / 20 = 0.00163794),0.0000,1.2500,N/A (>= 1.2516),"[0.000, 0.161]","[0.112, 0.469]",10.4017,"td3/configuration-comparison.csv, configuration 'Quorum 3-of-5 (optional)'"
