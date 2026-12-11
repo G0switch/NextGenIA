@@ -44,22 +44,18 @@ Our `vote_k_sur_n` (TD 2): a value is kept if at least k models return it; other
 
 # 3. Recommended configuration: a revenue figure shown to a customer
 
-| | |
-|---|---|
-| Cost of an error | 50 USD (hypothesis: complaint + corrected report, 1 h at 50 USD/h) |
-| Cost of an abstention | 5 USD (hypothesis: an analyst runs a checked query, 6 min) |
-| Allowed | quorum or deterministic check only: single models excluded |
+The assumed business costs are **50 USD per error** and **5 USD per abstention**.
 
-| Configuration | Wrong | No answer | API equiv. calls / question | Total / question |
+| Configuration | Wrong | No answer | Known calls / question | Total / question |
 |---|---:|---:|---:|---:|
-| **Day quorum 2-of-3** | 0 of 20 | 1 of 20 | N/A (known 0.00143) | **N/A (≥ 0.2514 USD)** |
-| TD 2 quorum 2-of-3 | 0 of 20 | 4 of 20 | N/A (known 0.00143) | N/A (≥ 1.0014 USD) |
-| 3-of-5 | 0 of 20 | 5 of 20 | N/A (known 0.00164) | N/A (≥ 1.2516 USD) |
+| **Day quorum 2-of-3** | 0 of 20 | 1 of 20 | 0.00143 USD | N/A (≥ 0.2514 USD) |
+| TD 2 quorum 2-of-3 | 0 of 20 | 4 of 20 | 0.00143 USD | N/A (≥ 1.0014 USD) |
+| 3-of-5 | 0 of 20 | 5 of 20 | 0.00164 USD | N/A (≥ 1.2516 USD) |
 
-**Choice: day quorum 2-of-3 (gpt-oss-120b, ling-3.0-flash-sante, qwen3.8-27b). Check: every abstention goes to an analyst who computes the figure with a checked query.**
+**We recommend the day quorum (120B, Ling, Qwen).** An analyst checks each abstention with a reference query before delivery. API equivalent and actual spend are N/A for this quorum.
 
-- Two cost columns: API equivalent N/A (the day model has no paid route; 40 of 60 calls costed, day prices 2026-12-02); real spend N/A (free plans not yet evidenced).
-- Still the cheapest quorum at the 95 % Wilson upper bounds (9.24 vs 10.14 and 10.40 USD).
-- Limit: 20 questions, one run; a wrong consensus (C11) is not caught by sending abstentions to an analyst.
+- The day quorum remains cheaper than the TD 2 quorum if its calls cost less than **0.75 USD more per question**.
+- The **95% Wilson intervals** for the day quorum are **0–16.1%** for errors and **0.9–23.6%** for abstentions. With both rates at their upper bounds, the cost floors are **9.24 / 10.14 / 10.40 USD** in table order.
+- The sample covers one benchmark batch. Some tariffs are missing, and a shared wrong answer can pass a quorum.
 
-Sources: `td3/configuration-comparison.csv`, `td3/decision.md`, `td3/decision-table.csv`.
+[Analysis](analysis.md) · [Figure sources](slide3-sources.md)
